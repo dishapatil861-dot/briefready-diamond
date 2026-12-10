@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — Project Brief Review (Team Diamond)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef9c3;
+      --warn-fg: #854d0e;
+      --miss-bg: #fee2e2;
+      --miss-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      background: #e0f2fe;
+      color: var(--accent-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #f8fafc; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    .quote-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+      margin-top: 8px;
+    }
+    .item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    .tag-confirmed { background: var(--ok-bg); color: var(--ok-fg); }
+    .tag-unclear { background: var(--warn-bg); color: var(--warn-fg); }
+    .tag-missing { background: var(--miss-bg); color: var(--miss-fg); }
+    .cite { font-size: 0.82rem; color: var(--muted); font-style: italic; display: block; margin-top: 4px; }
+    .vague-pill {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 1px solid #fde047;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .status-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .status-toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BriefReady — Project Brief Review</h1>
+      <p>Turns raw project requests into clear briefs without silent assumptions</p>
+    </div>
+    <span class="badge">Team Diamond • Round 2 MVP</span>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Input & Original Quote -->
+    <div>
+      <section class="card">
+        <h2>1. Paste Project Request</h2>
+        <textarea id="requestInput" placeholder="Paste client email or chat message here (e.g., Build a modern website quickly with contact form)..."></textarea>
+        <div class="btn-row">
+          <button class="primary" onclick="analyzeRequest()">Review Request</button>
+          <button onclick="loadSample()">Load Sample Request</button>
+          <button onclick="clearAll()">Clear</button>
+        </div>
+
+        <h2 style="margin-top: 18px;">2. Original Request (Quoted)</h2>
+        <div id="originalQuote" class="quote-box">No request analyzed yet.</div>
+
+        <h2 style="margin-top: 18px;">3. Flagged Vague Terms</h2>
+        <div id="vagueFlags"><span style="color: var(--muted); font-size: 0.9rem;">None flagged yet.</span></div>
+      </section>
+
+      <section class="card" style="margin-top: 20px;">
+        <h2>4. Confirmed / Unclear / Missing Breakdown</h2>
+        <div id="breakdownList"><span style="color: var(--muted); font-size: 0.9rem;">Run review to see items with exact quotes.</span></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Editable Brief, Checklist & Client Questions -->
+    <div>
+      <section class="card">
+        <h2>5. Editable Draft Brief (No Assumptions)</h2>
+        <label style="font-size: 0.85rem; font-weight: 600;">Project Summary</label>
+        <textarea id="briefSummary" style="min-height: 75px; margin-top: 4px;"></textarea>
+
+        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-top: 10px;">Confirmed Scope & Unresolved Fields ("To be confirmed")</label>
+        <textarea id="briefScope" style="min-height: 110px; margin-top: 4px;"></textarea>
+
+        <div class="btn-row">
+          <button class="primary" onclick="copyBrief()">Copy Editable Brief</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px;">
+        <h2>6. Deliverables Checklist</h2>
+        <div id="checklistItems"></div>
+        <div class="btn-row">
+          <input type="text" id="newCheckInput" placeholder="Add checklist item..." style="flex: 1; min-width: 180px;" />
+          <button onclick="addChecklistItem()">+ Add Item</button>
+          <button class="primary" onclick="copyChecklist()">Copy Checklist</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px;">
+        <h2>7. Prioritized Questions for Client</h2>
+        <textarea id="clientQuestions" style="min-height: 120px;"></textarea>
+        <div class="btn-row">
+          <button class="primary" onclick="copyQuestions()">Copy Client Questions</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="status-toast">Copied!</div>
+
+  <script>
+    const VAGUE_WORDS = [
+      "modern", "simple", "quickly", "fast", "asap", "clean", "nice",
+      "user-friendly", "good", "best", "flexible", "soon", "attractive", "dynamic"
+    ];
+
+    const SAMPLE_TEXT =
+      "Hi! Can you build a modern website quickly for my bakery? It should have a contact form and look clean. We need it ASAP.";
+
+    let checklist = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function loadSample() {
+      document.getElementById("requestInput").value = SAMPLE_TEXT;
+      analyzeRequest();
+    }
+
+    function clearAll() {
+      document.getElementById("requestInput").value = "";
+      document.getElementById("originalQuote").textContent = "No request analyzed yet.";
+      document.getElementById("vagueFlags").innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">None flagged yet.</span>';
+      document.getElementById("breakdownList").innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Run review to see items with exact quotes.</span>';
+      document.getElementById("briefSummary").value = "";
+      document.getElementById("briefScope").value = "";
+      document.getElementById("clientQuestions").value = "";
+      checklist = [];
+      renderChecklist();
+    }
+
+    function extractSentences(text) {
+      return text
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function findVagueTerms(text) {
+      const lower = text.toLowerCase();
+      return VAGUE_WORDS.filter(word => {
+        const regex = new RegExp(`\\b${word.replace("-", "\\-")}\\b`, "i");
+        return regex.test(lower);
+      });
+    }
+
+    function analyzeRequest() {
+      const raw = document.getElementById("requestInput").value.trim();
+      if (!raw) {
+        showToast("Please paste a project request first.");
+        return;
+      }
+
+      document.getElementById("originalQuote").textContent = `"${raw}"`;
+
+      const sentences = extractSentences(raw);
+      const foundVague = findVagueTerms(raw);
+      const lower = raw.toLowerCase();
+
+      // Vague flags render
+      const vagueEl = document.getElementById("vagueFlags");
+      if (foundVague.length === 0) {
+        vagueEl.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">No common vague terms detected.</span>';
+      } else {
+        vagueEl.innerHTML = foundVague.map(w => `<span class="vague-pill">Vague: "${w}"</span>`).join("");
+      }
+
+      // Build Confirmed / Unclear / Missing items
+      const items = [];
+      const confirmedPhrases = [];
+      const unclearPhrases = [];
+
+      sentences.forEach(sent => {
+        const sLower = sent.toLowerCase();
+        const hasVague = VAGUE_WORDS.some(w => new RegExp(`\\b${w.replace("-", "\\-")}\\b`, "i").test(sLower));
+        const mentionsDeliverableOrFeature = /\b(website|site|app|page|pages|form|login|dashboard|design|logo|api|payment|contact)\b/i.test(sLower);
+
+        if (mentionsDeliverableOrFeature && !hasVague) {
+          items.push({ status: "Confirmed", text: sent, quote: sent });
+          confirmedPhrases.push(sent);
+        } else if (hasVague) {
+          items.push({
+            status: "Unclear",
+            text: "Contains subjective/ambiguous phrasing that needs clarification.",
+            quote: sent
+          });
+          unclearPhrases.push(sent);
+        } else {
+          items.push({
+            status: "Unclear",
+            text: "Statement needs scope confirmation.",
+            quote: sent
+          });
+          unclearPhrases.push(sent);
+        }
+      });
+
+      // Check key missing decisions
+      const missingChecks = [
+        {
+          check: /\b(\d+\s*pages?|page count|number of pages|screens?)\b/i.test(lower),
+          label: "Page / screen count and navigation structure are not specified.",
+          qPriority: "P1 (High)",
+          question: "How many pages or screens do you need, and what should each page do?"
+        },
+        {
+          check: /\b(deadline|by\s+\w+\s+\d+|\d{1,2}[/-]\d{1,2}|due date|launch date)\b/i.test(lower),
+          label: "Exact deadline / target delivery date is not specified.",
+          qPriority: "P1 (High)",
+          question: "What is your exact target launch date or deadline (instead of 'quickly' or 'ASAP')?"
+        },
+        {
+          check: /\b(content|text|copy|images|photos|logo|assets|brand)\b/i.test(lower),
+          label: "Content, text, and media/asset ownership is not specified.",
+          qPriority: "P2 (Medium)",
+          question: "Will you provide the text, images, and brand assets, or do you need help sourcing/writing them?"
+        },
+        {
+          check: /\b(done|complete|acceptance|criteria|scope|deliverables|hosting|domain)\b/i.test(lower),
+          label: "Definition of done, hosting/domain details, and revision limits are not specified.",
+          qPriority: "P2 (Medium)",
+          question: "What specific deliverables or checks must be complete for you to consider the project done?"
+        }
+      ];
+
+      const questions = [];
+      missingChecks.forEach(m => {
+        if (!m.check) {
+          items.push({ status: "Missing", text: m.label, quote: null });
+          questions.push(`[${m.qPriority}] ${m.question}`);
+        }
+      });
+
+      if (foundVague.length > 0) {
+        questions.push(`[P2 (Medium)] Could you share 1–2 examples of what "${foundVague.join('", "')}" means for your project?`);
+      }
+
+      // Render Breakdown
+      const breakdownEl = document.getElementById("breakdownList");
+      breakdownEl.innerHTML = items.map(item => {
+        const cls =
+          item.status === "Confirmed" ? "tag-confirmed" :
+          item.status === "Unclear" ? "tag-unclear" : "tag-missing";
+        const citeHtml = item.quote
+          ? `<span class="cite">Quoted phrase: "${escapeHtml(item.quote)}"</span>`
+          : `<span class="cite">Not stated in request</span>`;
+        return `
+          <div class="item">
+            <span class="tag ${cls}">${item.status}</span>
+            <span>${escapeHtml(item.text)}</span>
+            ${citeHtml}
+          </div>
+        `;
+      }).join("");
+
+      // Populate Editable Brief (zero assumptions)
+      document.getElementById("briefSummary").value =
+        confirmedPhrases.length > 0
+          ? `Confirmed request elements: ${confirmedPhrases.join(" ")}`
+          : "No explicitly confirmed scope details yet. Review unclear/missing items with client.";
+
+      document.getElementById("briefScope").value = [
+        `Confirmed Items: ${confirmedPhrases.length ? confirmedPhrases.join("; ") : "To be confirmed"}`,
+        `Pages / Screens: To be confirmed`,
+        `Target Deadline: To be confirmed`,
+        `Content & Media Owner: To be confirmed`,
+        `Definition of Done: To be confirmed`
+      ].join("\n");
+
+      // Build Checklist
+      checklist = [
+        { text: confirmedPhrases[0] ? `Clarify & confirm: ${confirmedPhrases[0]}` : "Confirm core deliverable — To be confirmed", done: false },
+        { text: "Confirm exact page count and required features — To be confirmed", done: false },
+        { text: "Confirm content, copy, and image handoff — To be confirmed", done: false },
+        { text: "Confirm exact deadline and definition of done — To be confirmed", done: false }
+      ];
+      renderChecklist();
+
+      // Populate Client Questions
+      document.getElementById("clientQuestions").value =
+        questions.length > 0 ? questions.join("\n") : "No clarification questions needed.";
+    }
+
+    function renderChecklist() {
+      const el = document.getElementById("checklistItems");
+      if (checklist.length === 0) {
+        el.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">No checklist items yet.</span>';
+        return;
+      }
+      el.innerHTML = checklist.map((c, idx) => `
+        <div class="check-row">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCheck(${idx})" />
+          <input type="text" value="${escapeAttr(c.text)}" onchange="editCheck(${idx}, this.value)" />
+        </div>
+      `).join("");
+    }
+
+    function toggleCheck(i) {
+      checklist[i].done = !checklist[i].done;
+    }
+
+    function editCheck(i, val) {
+      checklist[i].text = val;
+    }
+
+    function addChecklistItem() {
+      const input = document.getElementById("newCheckInput");
+      const val = input.value.trim();
+      if (!val) return;
+      checklist.push({ text: val, done: false });
+      input.value = "";
+      renderChecklist();
+    }
+
+    function copyText(str, label) {
+      navigator.clipboard.writeText(str).then(() => showToast(`${label} copied!`)).catch(() => showToast("Copy failed."));
+    }
+
+    function copyBrief() {
+      const summary = document.getElementById("briefSummary").value;
+      const scope = document.getElementById("briefScope").value;
+      copyText(`PROJECT BRIEF\n\nSummary:\n${summary}\n\nDetails:\n${scope}`, "Brief");
+    }
+
+    function copyChecklist() {
+      const lines = checklist.map(c => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("\n");
+      copyText(`DELIVERABLES CHECKLIST\n\n${lines}`, "Checklist");
+    }
+
+    function copyQuestions() {
+      copyText(document.getElementById("clientQuestions").value, "Client questions");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>
