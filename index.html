@@ -5,118 +5,462 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BriefReady | Team Diamond • CodeEncoders Round 2</title>
 <style>
-:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#dce4ef;--blue:#1769aa;--blue2:#0f4f85;--green:#15803d;--amber:#a16207;--red:#b91c1c;--purple:#6d28d9;--shadow:0 8px 28px rgba(23,32,51,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,Segoe UI,Arial,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:650}button:hover{filter:brightness(.97)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.dark{background:#172033;color:#fff;border-color:#172033}button.danger{color:var(--red)}button.small{padding:6px 9px;font-size:13px}
-header{background:#101d32;color:#fff;padding:20px max(20px,calc((100vw - 1450px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-header h1{margin:0;font-size:25px;letter-spacing:-.4px}
-.team-brand{display:inline-flex;align-items:center;gap:7px;margin-top:7px;padding:4px 9px;border:1px solid rgba(125,211,252,.35);border-radius:999px;background:rgba(56,189,248,.12);color:#c8eaff;font-size:11px;font-weight:850;letter-spacing:.8px}
+:root{
+  --bg:#eef5fb;
+  --bg-accent:radial-gradient(circle at 12% 8%, rgba(56,189,248,.16), transparent 34%),radial-gradient(circle at 88% 12%, rgba(37,99,235,.12), transparent 36%);
+  --panel:rgba(255,255,255,.92);
+  --panel-solid:#ffffff;
+  --ink:#0f172a;
+  --muted:#5b6b82;
+  --line:#d8e4f2;
+  --blue:#0284c7;
+  --blue2:#0369a1;
+  --cyan:#e0ffff;
+  --green:#15803d;
+  --amber:#b45309;
+  --red:#b91c1c;
+  --purple:#6d28d9;
+  --shadow:0 10px 30px rgba(15,23,42,.06);
+  --shadow-hover:0 16px 38px rgba(2,132,199,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:var(--bg-accent);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:15.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  padding:9px 14px;
+  border-radius:10px;
+  font-weight:650;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+}
+button:hover{border-color:#b6cce4;box-shadow:0 4px 12px rgba(15,23,42,.06);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.primary{
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 6px 16px rgba(2,132,199,.25);
+}
+button.primary:hover{box-shadow:0 8px 20px rgba(2,132,199,.34);filter:brightness(1.03)}
+button.dark{background:#0f172a;color:#fff;border-color:#0f172a}
+button.danger{color:var(--red);border-color:#fecaca;background:#fffafa}
+button.danger:hover{background:#fef2f2}
+button.small{padding:5px 10px;font-size:12.5px;border-radius:8px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid rgba(14,165,233,.28);
+  outline-offset:2px;
+}
+
+/* Header */
+header{
+  background:linear-gradient(135deg,#0b192c 0%,#102a45 55%,#0c3b5e 100%);
+  color:#fff;
+  padding:22px max(22px,calc((100vw - 1440px)/2));
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+  border-bottom:1px solid rgba(125,211,252,.22);
+  box-shadow:0 10px 30px rgba(11,25,44,.16);
+}
+.brandmark{display:flex;align-items:center;gap:14px}
+.logo{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);
+  box-shadow:0 8px 20px rgba(56,189,248,.35),inset 0 1px 1px rgba(255,255,255,.45);
+  display:grid;place-items:center;
+  font-weight:900;font-size:22px;color:#fff;
+}
+header h1{margin:0;font-size:25px;letter-spacing:-.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header p{margin:3px 0 0;color:#bae6fd;font-size:14px}
+.team-brand{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 10px;
+  border:1px solid rgba(224,255,255,.35);
+  border-radius:999px;
+  background:rgba(224,255,255,.12);
+  backdrop-filter:blur(8px);
+  color:var(--cyan);
+  font-size:11px;font-weight:800;letter-spacing:.8px;
+}
 .team-brand i{font-style:normal;color:#7dd3fc}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(56,139,220,.28);outline-offset:2px}
-button{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
-button:active{transform:translateY(1px)}
-.card{transition:box-shadow .18s ease,border-color .18s ease}
-.card:hover{border-color:#cbd8e8;box-shadow:0 10px 30px rgba(23,32,51,.09)}
-textarea,input[type=text],input[type=number],input[type=date],select{font-size:16px}
-header p{margin:4px 0 0;color:#c6d4e5}.brandmark{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-weight:900;font-size:20px}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap}.header-actions button{background:#23344f;color:#fff;border-color:#42536d}
-.app{max-width:1450px;margin:22px auto;padding:0 18px 50px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.tab{background:#e8eef6;border:0;color:#43536b}.tab.active{background:var(--blue);color:white}
-.grid{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(430px,1.1fr);gap:18px}.stack{display:grid;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.card h3{font-size:15px;margin:16px 0 8px}.muted{color:var(--muted)}.sub{font-size:13px;color:var(--muted)}label{font-weight:700;display:block;margin:10px 0 5px}textarea,input[type=text],input[type=number],input[type=date],select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}textarea{min-height:115px;resize:vertical;line-height:1.5}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.samples{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.samples button{font-size:12px;padding:6px 9px;background:#f7f9fc}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}.kpi b{font-size:24px;display:block}.kpi span{font-size:12px;color:var(--muted)}
-.scoreline{display:flex;align-items:center;gap:15px}.score{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--p),#e6edf5 0);position:relative;flex:none}.score:before{content:"";position:absolute;inset:8px;background:white;border-radius:50%}.score strong{position:relative;font-size:23px}.scoretext{min-width:0}.scoretext b{font-size:17px}.progress{height:9px;background:#e8eef6;border-radius:99px;overflow:hidden}.progress span{height:100%;display:block;background:var(--blue);width:0}
-.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}.confirmed{background:#dcfce7;color:#166534}.unclear{background:#fef3c7;color:#92400e}.missing{background:#fee2e2;color:#991b1b}.risk{background:#fce7f3;color:#9d174d}.info{background:#dbeafe;color:#1e40af}.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff}.itemtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item p{margin:7px 0 2px}.evidence{font-size:12px;color:#64748b;background:#f8fafc;padding:7px 9px;border-radius:7px;margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.check{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #eef2f7}.check input{margin-top:5px;width:17px;height:17px}.check .task{flex:1}.check.done .task{text-decoration:line-through;color:#8190a4}.minihead{display:flex;justify-content:space-between;align-items:center;gap:10px}.question{padding:10px;border-left:3px solid var(--amber);background:#fffbeb;margin:8px 0;border-radius:6px}.question b{font-size:11px;color:var(--amber);margin-right:6px}
-.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--muted);font-weight:700}.timeline{display:grid;gap:8px}.phase{display:grid;grid-template-columns:125px 1fr 80px;gap:10px;align-items:center}.bar{height:10px;background:#e9eff7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#3984c6}.notice{padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;color:#1e40af;font-size:13px}.warning{background:#fff7ed;border-color:#fed7aa;color:#9a3412}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}.toast{position:fixed;bottom:18px;right:18px;background:#172033;color:white;padding:11px 16px;border-radius:9px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:none}
-@media(max-width:980px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){body{font-size:16px}header{padding:17px}.app{padding:0 10px 30px}.card{padding:14px}.two{grid-template-columns:1fr}.phase{grid-template-columns:95px 1fr 60px}.kpi b{font-size:20px}}
-@media print{body{background:white}.no-print,header .header-actions,.tabs,.actions,.samples{display:none!important}.app{max-width:none;margin:0;padding:0}.grid{display:block}.card{box-shadow:none;break-inside:avoid;margin-bottom:12px}.stack{display:block}.card textarea{border:0;padding:0;min-height:0}.footer{display:none}}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.header-actions button{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);
+  color:#f0f9ff;
+  border:1px solid rgba(186,230,253,.28);
+}
+.header-actions button:hover{background:rgba(255,255,255,.18);border-color:rgba(224,255,255,.5)}
+
+/* Layout & Tabs */
+.app{max-width:1440px;margin:24px auto;padding:0 20px 56px}
+.tabs{
+  display:inline-flex;gap:6px;flex-wrap:wrap;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(10px);
+  padding:6px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  margin-bottom:20px;
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.tab{
+  background:transparent;border:0;color:#475569;
+  padding:9px 16px;border-radius:10px;font-size:14px;
+}
+.tab:hover{background:rgba(14,165,233,.08);color:var(--blue2);transform:none;box-shadow:none}
+.tab.active{
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(2,132,199,.25);
+}
+
+.grid{display:grid;grid-template-columns:minmax(330px,.92fr) minmax(430px,1.08fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px}
+
+/* Cards */
+.card{
+  background:var(--panel);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  min-width:0;
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.card:hover{border-color:#bdd5ed;box-shadow:var(--shadow-hover)}
+.card h2{
+  font-size:17px;margin:0 0 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:11px;border-bottom:1px solid #edf3fa;
+}
+.card h3{font-size:15px;margin:16px 0 8px}
+.muted{color:var(--muted)}
+.sub{font-size:13px;color:var(--muted)}
+
+label{font-weight:700;font-size:13.5px;display:block;margin:11px 0 5px;color:#1e293b}
+textarea,input[type=text],input[type=number],input[type=date],select{
+  width:100%;
+  border:1px solid #cbd9e8;
+  border-radius:11px;
+  padding:11px 13px;
+  background:#fff;
+  color:var(--ink);
+  font-size:15px;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+textarea:focus,input:focus,select:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.14)}
+textarea{min-height:115px;resize:vertical;line-height:1.55}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.row .fit{flex:0 0 auto}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+
+/* Sample Chips */
+.samples{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 10px}
+.samples button{
+  font-size:12px;padding:6px 11px;border-radius:999px;
+  background:#f0f9ff;border-color:#bae6fd;color:#0369a1;
+}
+.samples button:hover{background:#e0f2fe}
+
+/* KPI & Score Ring */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{
+  padding:13px 12px;border:1px solid var(--line);border-radius:13px;
+  background:linear-gradient(180deg,#ffffff,#f8fbff);
+  transition:transform .16s ease;
+}
+.kpi:hover{transform:translateY(-2px)}
+.kpi b{font-size:24px;display:block;line-height:1.15}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
+.kpi.k-ok b{color:var(--green)}
+.kpi.k-warn b{color:var(--amber)}
+.kpi.k-miss b{color:var(--red)}
+.kpi.k-risk b{color:#be185d}
+
+.scoreline{display:flex;align-items:center;gap:18px}
+.score{
+  width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--ring-color,#0ea5e9) var(--p),#e2ecf7 0);
+  position:relative;flex:none;
+  box-shadow:0 6px 18px rgba(14,165,233,.16);
+}
+.score:before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+.score strong{position:relative;font-size:22px;font-weight:850}
+.scoretext{min-width:0;flex:1}
+.scoretext b{font-size:17px;display:block}
+.progress{height:9px;background:#e6eef8;border-radius:99px;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#38bdf8,#0284c7);width:0;transition:width .4s ease}
+
+/* Pills & Items */
+.pill{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;
+}
+.confirmed{background:#dcfce7;color:#166534}
+.unclear{background:#fef3c7;color:#92400e}
+.missing{background:#fee2e2;color:#991b1b}
+.risk{background:#fce7f3;color:#9d174d}
+.info{background:#e0f2fe;color:#0369a1}
+
+.item{
+  border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0;
+  background:#fff;transition:border-color .16s ease,transform .16s ease;
+}
+.item:hover{border-color:#b8d1eb}
+.itemtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item p{margin:7px 0 2px}
+.evidence{
+  font-size:12.5px;color:#475569;background:#f4f8fd;
+  border-left:3px solid #7dd3fc;
+  padding:8px 10px;border-radius:8px;margin-top:8px;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+mark{
+  background:#fef08a;color:#854d0e;padding:1px 5px;border-radius:5px;font-weight:700;
+}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 4px;border-bottom:1px solid #edf3fa}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:#0284c7;cursor:pointer}
+.check .task{flex:1}
+.check.done .task{text-decoration:line-through;color:#8a99ad}
+.minihead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.question{
+  padding:11px 13px;border-left:3.5px solid #f59e0b;
+  background:linear-gradient(90deg,#fffbeb,#ffffff);
+  border-top:1px solid #fef3c7;border-right:1px solid #fef3c7;border-bottom:1px solid #fef3c7;
+  margin:9px 0;border-radius:9px;
+}
+.question b{font-size:11px;color:#b45309;margin-right:7px;background:#fef3c7;padding:2px 6px;border-radius:5px}
+
+.table{width:100%;border-collapse:collapse;font-size:13.5px}
+.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.table th{color:var(--muted);font-weight:750;background:#f8fbff}
+.timeline{display:grid;gap:10px}
+.phase{display:grid;grid-template-columns:135px 1fr 75px;gap:10px;align-items:center}
+.bar{height:10px;background:#e6eef8;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#0284c7)}
+
+.notice{
+  padding:11px 13px;background:#f0f9ff;border:1px solid #bae6fd;
+  border-radius:11px;color:#0369a1;font-size:13px;
+}
+.warning{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.footer{text-align:center;color:var(--muted);font-size:12.5px;padding:28px}
+.toast{
+  position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;
+  padding:11px 17px;border-radius:11px;box-shadow:0 10px 25px rgba(15,23,42,.25);
+  opacity:0;transform:translateY(10px);transition:.22s ease;pointer-events:none;z-index:20;
+  font-size:14px;font-weight:600;
+}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:980px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  header{padding:18px}.app{padding:0 12px 32px}.card{padding:16px}
+  .two{grid-template-columns:1fr}.phase{grid-template-columns:100px 1fr 60px}.kpi b{font-size:21px}
+}
+@media print{
+  body{background:#fff}.no-print,header .header-actions,.tabs,.actions,.samples{display:none!important}
+  .app{max-width:none;margin:0;padding:0}.grid{display:block}
+  .card{box-shadow:none;break-inside:avoid;margin-bottom:12px;border:1px solid #ccc}
+  .stack{display:block}.card textarea{border:0;padding:0;min-height:0}.footer{display:none}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="brandmark"><div class="logo">B</div><div><h1>BriefReady</h1><p>Evidence-grounded project brief intelligence</p><div class="team-brand"><span>TEAM DIAMOND</span><i>•</i><span>CodeEncoders Round 2</span></div></div></div>
- <div class="header-actions no-print"><button onclick="saveProject()">Save project</button><button onclick="exportMarkdown()">Export Markdown</button><button onclick="window.print()">Print / Save PDF</button></div>
+  <div class="brandmark">
+    <div class="logo">B</div>
+    <div>
+      <h1>BriefReady <span class="team-brand"><span>TEAM DIAMOND</span><i>•</i><span>CodeEncoders Round 2</span></span></h1>
+      <p>Evidence-grounded project brief intelligence</p>
+    </div>
+  </div>
+  <div class="header-actions no-print">
+    <button onclick="saveProject()">Save project</button>
+    <button onclick="exportMarkdown()">Export Markdown</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
 </header>
+
 <div class="app">
- <nav class="tabs no-print">
-  <button class="tab active" data-tab="workspace">Workspace</button><button class="tab" data-tab="risks">Risks & quality</button><button class="tab" data-tab="planning">Plan & estimate</button><button class="tab" data-tab="history">Project history</button>
- </nav>
+  <nav class="tabs no-print">
+    <button class="tab active" data-tab="workspace">Workspace</button>
+    <button class="tab" data-tab="risks">Risks &amp; quality</button>
+    <button class="tab" data-tab="planning">Plan &amp; estimate</button>
+    <button class="tab" data-tab="history">Project history</button>
+  </nav>
 
- <section id="workspace" class="tabpage">
-  <div class="grid">
-   <div class="stack">
-    <div class="card">
-     <h2>1. Client request intake <span class="pill info">Input</span></h2>
-     <div class="samples no-print"><button onclick="sample('bakery')">Bakery website</button><button onclick="sample('ecommerce')">E-commerce app</button><button onclick="sample('conflict')">Contradictory brief</button><button onclick="sample('complete')">Detailed brief</button></div>
-     <label for="request">Original client request</label><textarea id="request" placeholder="Paste the client's email, WhatsApp message, RFP or project idea..."></textarea>
-     <div class="two"><div><label for="client">Client / project name</label><input id="client" type="text" placeholder="e.g. Green Leaf Bakery"></div><div><label for="currency">Currency</label><select id="currency"><option>INR (₹)</option><option>USD ($)</option><option>GBP (£)</option><option>EUR (€)</option></select></div></div>
-     <div class="actions no-print"><button class="primary" onclick="analyze()">Analyze brief</button><button onclick="clearWorkspace()">Clear</button></div>
-     <div class="notice" style="margin-top:12px">This version runs locally in your browser. It uses transparent rules and evidence matching—not a cloud AI model. Review extracted items before sharing them with a client.</div>
-    </div>
-    <div class="card">
-     <h2>2. Client follow-up <span class="pill info">New evidence</span></h2>
-     <label for="reply">Paste a new client reply / clarification</label><textarea id="reply" placeholder="Paste one new reply here. It will be stored separately from the original request."></textarea>
-     <div class="actions no-print"><button class="primary" onclick="addReply()">Add reply & re-analyze</button></div>
-     <div id="replyList" class="sub">No follow-up replies added.</div>
-    </div>
-    <div class="card">
-     <h2>3. Editable project brief</h2>
-     <label for="summary">Project summary</label><textarea id="summary" placeholder="Generated after analysis; editable."></textarea>
-     <label for="scope">Scope and open decisions</label><textarea id="scope" style="min-height:190px" placeholder="Generated after analysis; editable."></textarea>
-     <div class="actions no-print"><button onclick="copyBrief()">Copy brief</button><button onclick="exportMarkdown()">Download full report (.md)</button></div>
-    </div>
-   </div>
-   <div class="stack">
-    <div class="card">
-     <h2>4. Project readiness <span class="pill info">Weighted score</span></h2>
-     <div class="scoreline"><div class="score" id="scoreRing" style="--p:0%"><strong id="scoreValue">—</strong></div><div class="scoretext"><b id="scoreLabel">Not analyzed yet</b><div class="sub" id="scoreDesc">Add a client request and select Analyze brief.</div><div class="progress" style="margin-top:10px"><span id="scoreProgress"></span></div></div></div>
-     <div class="kpis" style="margin-top:16px"><div class="kpi"><b id="countConfirmed">0</b><span>Confirmed</span></div><div class="kpi"><b id="countUnclear">0</b><span>Needs clarification</span></div><div class="kpi"><b id="countMissing">0</b><span>Missing</span></div><div class="kpi"><b id="countRisks">0</b><span>Risks / conflicts</span></div></div>
-     <p class="sub">Score is a completeness indicator based on required brief fields. It is not a guarantee of project success.</p>
-    </div>
-    <div class="card">
-     <h2>5. Evidence-backed requirements</h2><div id="requirements"><p class="muted">Your extracted requirements will appear here with their source evidence.</p></div>
-    </div>
-    <div class="card">
-     <h2>6. Original request with flagged language</h2><div id="highlighted" class="evidence">No request analyzed yet.</div><div id="vagueTerms" class="sub" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-     <h2>7. Priority questions for client</h2><div id="questions"><p class="muted">Questions will be generated after analysis.</p></div><div class="actions no-print"><button onclick="copyQuestions()">Copy questions</button></div>
-    </div>
-   </div>
-  </div>
- </section>
+  <section id="workspace" class="tabpage">
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h2>1. Client request intake <span class="pill info">Input</span></h2>
+          <div class="samples no-print">
+            <button onclick="sample('bakery')">Bakery website</button>
+            <button onclick="sample('ecommerce')">E-commerce app</button>
+            <button onclick="sample('conflict')">Contradictory brief</button>
+            <button onclick="sample('complete')">Detailed brief</button>
+          </div>
+          <label for="request">Original client request</label>
+          <textarea id="request" placeholder="Paste the client's email, WhatsApp message, RFP or project idea..."></textarea>
+          <div class="two">
+            <div><label for="client">Client / project name</label><input id="client" type="text" placeholder="e.g. Green Leaf Bakery"></div>
+            <div><label for="currency">Currency</label><select id="currency"><option>INR (₹)</option><option>USD ($)</option><option>GBP (£)</option><option>EUR (€)</option></select></div>
+          </div>
+          <div class="actions no-print">
+            <button class="primary" onclick="analyze()">Analyze brief</button>
+            <button onclick="clearWorkspace()">Clear</button>
+          </div>
+          <div class="notice" style="margin-top:13px">Runs 100% locally in your browser using transparent rule and evidence matching. Review extracted items before sharing with a client.</div>
+        </div>
 
- <section id="risks" class="tabpage hidden">
-  <div class="grid">
-   <div class="stack">
-    <div class="card"><h2>Risk register</h2><div id="riskList"><p class="muted">Analyze a brief to detect risks.</p></div></div>
-    <div class="card"><h2>Contradictions & negative requirements</h2><div id="conflictList"><p class="muted">Contradictory or explicitly excluded features will appear here.</p></div></div>
-   </div>
-   <div class="stack">
-    <div class="card"><h2>Quality gate</h2><div id="qualityGate"><p class="muted">Analysis results will appear here.</p></div></div>
-    <div class="card"><h2>Requirement traceability</h2><p class="sub">Each detected requirement is linked to a source sentence and status. Confirm manually before treating an item as contractually agreed.</p><div id="traceability"><p class="muted">No traceability records yet.</p></div></div>
-   </div>
-  </div>
- </section>
+        <div class="card">
+          <h2>2. Client follow-up <span class="pill info">New evidence</span></h2>
+          <label for="reply">Paste a new client reply / clarification</label>
+          <textarea id="reply" placeholder="Paste one new reply here. It will be stored separately from the original request."></textarea>
+          <div class="actions no-print"><button class="primary" onclick="addReply()">Add reply &amp; re-analyze</button></div>
+          <div id="replyList" class="sub" style="margin-top:8px">No follow-up replies added.</div>
+        </div>
 
- <section id="planning" class="tabpage hidden">
-  <div class="grid">
-   <div class="stack">
-    <div class="card"><h2>Project delivery plan</h2><div class="two"><div><label for="startDate">Proposed start date</label><input id="startDate" type="date"></div><div><label for="deadline">Target deadline (optional)</label><input id="deadline" type="date"></div></div><div class="actions no-print"><button class="primary" onclick="makePlan()">Generate milestone plan</button></div><div id="timeline" style="margin-top:14px"><p class="muted">Analyze a brief to generate a suggested phase plan.</p></div></div>
-    <div class="card"><h2>Budget estimate (indicative only)</h2><p class="sub">A planning aid, not a quote. Adjust the values to your team's actual rates, region and complexity.</p><div class="two"><div><label for="rate">Estimated team rate / day</label><input id="rate" type="number" min="0" value="2500"></div><div><label for="buffer">Contingency (%)</label><input id="buffer" type="number" min="0" max="100" value="15"></div></div><div class="actions no-print"><button class="primary" onclick="estimateBudget()">Calculate estimate</button></div><div id="budgetResult" class="notice" style="margin-top:12px">Analyze a brief to estimate effort.</div></div>
-   </div>
-   <div class="stack">
-    <div class="card"><h2>Deliverables checklist <span id="taskProgressLabel" class="pill info">0% complete</span></h2><div class="progress"><span id="taskProgress"></span></div><div id="checklist" style="margin-top:10px"><p class="muted">Checklist will be generated after analysis.</p></div><div class="row no-print" style="margin-top:12px"><input id="newTask" type="text" placeholder="Add a task or milestone"><button class="fit" onclick="addTask()">Add task</button></div></div>
-    <div class="card"><h2>Scope change detector</h2><label for="newScope">Paste updated client request / proposed scope</label><textarea id="newScope" placeholder="Paste a revised brief here to compare it with the original..."></textarea><div class="actions no-print"><button class="primary" onclick="compareScope()">Compare scope</button></div><div id="scopeDiff" style="margin-top:12px"><p class="muted">Add an updated scope to compare additions and removals.</p></div></div>
-   </div>
-  </div>
- </section>
+        <div class="card">
+          <h2>3. Editable project brief</h2>
+          <label for="summary">Project summary</label>
+          <textarea id="summary" placeholder="Generated after analysis; editable."></textarea>
+          <label for="scope">Scope and open decisions</label>
+          <textarea id="scope" style="min-height:190px" placeholder="Generated after analysis; editable."></textarea>
+          <div class="actions no-print">
+            <button onclick="copyBrief()">Copy brief</button>
+            <button onclick="exportMarkdown()">Download full report (.md)</button>
+          </div>
+        </div>
+      </div>
 
- <section id="history" class="tabpage hidden">
-  <div class="card"><h2>Saved projects <span class="pill info">This browser only</span></h2><p class="sub">Projects are stored in this browser's local storage. They are not uploaded to a server. Clearing browser data may remove them.</p><div id="historyList"><p class="muted">No saved projects yet.</p></div></div>
- </section>
- <div class="footer">BriefReady • Evidence-first project discovery • Review all generated suggestions before client approval.</div>
+      <div class="stack">
+        <div class="card">
+          <h2>4. Project readiness <span class="pill info">Weighted score</span></h2>
+          <div class="scoreline">
+            <div class="score" id="scoreRing" style="--p:0%"><strong id="scoreValue">—</strong></div>
+            <div class="scoretext">
+              <b id="scoreLabel">Not analyzed yet</b>
+              <div class="sub" id="scoreDesc">Add a client request and select Analyze brief.</div>
+              <div class="progress" style="margin-top:10px"><span id="scoreProgress"></span></div>
+            </div>
+          </div>
+          <div class="kpis" style="margin-top:16px">
+            <div class="kpi k-ok"><b id="countConfirmed">0</b><span>Confirmed</span></div>
+            <div class="kpi k-warn"><b id="countUnclear">0</b><span>Needs clarification</span></div>
+            <div class="kpi k-miss"><b id="countMissing">0</b><span>Missing</span></div>
+            <div class="kpi k-risk"><b id="countRisks">0</b><span>Risks / conflicts</span></div>
+          </div>
+          <p class="sub" style="margin-bottom:0">Score reflects completeness across 9 weighted brief categories.</p>
+        </div>
+
+        <div class="card">
+          <h2>5. Evidence-backed requirements</h2>
+          <div id="requirements"><p class="muted">Your extracted requirements will appear here with their source evidence.</p></div>
+        </div>
+
+        <div class="card">
+          <h2>6. Request text with flagged subjective terms</h2>
+          <div id="highlighted" class="evidence">No request analyzed yet.</div>
+          <div id="vagueTerms" class="sub" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <h2>7. Priority questions for client</h2>
+          <div id="questions"><p class="muted">Questions will be generated after analysis.</p></div>
+          <div class="actions no-print"><button onclick="copyQuestions()">Copy questions</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="risks" class="tabpage hidden">
+    <div class="grid">
+      <div class="stack">
+        <div class="card"><h2>Risk register</h2><div id="riskList"><p class="muted">Analyze a brief to detect risks.</p></div></div>
+        <div class="card"><h2>Contradictions &amp; negative requirements</h2><div id="conflictList"><p class="muted">Contradictory or explicitly excluded features will appear here.</p></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h2>Quality gate</h2><div id="qualityGate"><p class="muted">Analysis results will appear here.</p></div></div>
+        <div class="card"><h2>Requirement traceability</h2><p class="sub">Each detected requirement is linked to a source sentence and status. Confirm manually before treating an item as contractually agreed.</p><div id="traceability"><p class="muted">No traceability records yet.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planning" class="tabpage hidden">
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h2>Project delivery plan</h2>
+          <div class="two">
+            <div><label for="startDate">Proposed start date</label><input id="startDate" type="date"></div>
+            <div><label for="deadline">Target deadline (optional)</label><input id="deadline" type="date"></div>
+          </div>
+          <div class="actions no-print"><button class="primary" onclick="makePlan()">Generate milestone plan</button></div>
+          <div id="timeline" style="margin-top:14px"><p class="muted">Analyze a brief to generate a suggested phase plan.</p></div>
+        </div>
+        <div class="card">
+          <h2>Budget estimate (indicative only)</h2>
+          <p class="sub">A planning aid, not a quote. Adjust the values to your team's actual rates, region and complexity.</p>
+          <div class="two">
+            <div><label for="rate">Estimated team rate / day</label><input id="rate" type="number" min="0" value="2500"></div>
+            <div><label for="buffer">Contingency (%)</label><input id="buffer" type="number" min="0" max="100" value="15"></div>
+          </div>
+          <div class="actions no-print"><button class="primary" onclick="estimateBudget()">Calculate estimate</button></div>
+          <div id="budgetResult" class="notice" style="margin-top:12px">Analyze a brief to estimate effort.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h2>Deliverables checklist <span id="taskProgressLabel" class="pill info">0% complete</span></h2>
+          <div class="progress"><span id="taskProgress"></span></div>
+          <div id="checklist" style="margin-top:10px"><p class="muted">Checklist will be generated after analysis.</p></div>
+          <div class="row no-print" style="margin-top:12px"><input id="newTask" type="text" placeholder="Add a task or milestone"><button class="fit" onclick="addTask()">Add task</button></div>
+        </div>
+        <div class="card">
+          <h2>Scope change detector</h2>
+          <label for="newScope">Paste updated client request / proposed scope</label>
+          <textarea id="newScope" placeholder="Paste a revised brief here to compare it with the original..."></textarea>
+          <div class="actions no-print"><button class="primary" onclick="compareScope()">Compare scope</button></div>
+          <div id="scopeDiff" style="margin-top:12px"><p class="muted">Add an updated scope to compare additions and removals.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="tabpage hidden">
+    <div class="card">
+      <h2>Saved projects <span class="pill info">This browser only</span></h2>
+      <p class="sub">Projects are stored in this browser's local storage. They are not uploaded to a server. Clearing browser data may remove them.</p>
+      <div id="historyList"><p class="muted">No saved projects yet.</p></div>
+    </div>
+  </section>
+
+  <div class="footer">BriefReady • Evidence-first project discovery • Review all generated suggestions before client approval.</div>
 </div>
+
 <div id="toast" class="toast">Done</div>
+
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -139,59 +483,131 @@ const samples={
  conflict:"We need an Android app and website. Android is not required anymore. Payment is required, but no online payment gateway should be included. Launch in 3 weeks. We need it ASAP.",
  complete:"Build a 5-page website for Green Leaf Bakery with Home, Menu, About, Gallery and Contact pages. Include a contact form and WhatsApp enquiry button. Budget ₹35,000. Launch by 30 January 2027. Client will provide logo, photos and final text. Host on Hostinger. Include mobile responsive design, basic SEO, admin access and 2 revision rounds. Final approval after testing on mobile and desktop."
 };
-function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
+function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function allText(){return [state.original,...state.replies].filter(Boolean).join("\n")}
 function sentences(text){return text.split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean)}
 function findMatches(text,patterns){let found=[];patterns.forEach(p=>{for(const m of text.matchAll(new RegExp(p.source,p.flags.includes("g")?p.flags:p.flags+"g")))if(m[0])found.push(m[0])});return [...new Set(found.map(x=>x.trim()))]}
 function evidenceFor(text,match){return sentences(text).find(s=>s.toLowerCase().includes(match.toLowerCase()))||match}
-function isNegated(sentence,term){const s=sentence.toLowerCase(),t=term.toLowerCase(),i=s.indexOf(t);if(i<0)return false;const before=s.slice(Math.max(0,i-45),i);return /\b(no|not|never|don't|do not|doesn't|does not|isn't|is not|without|exclude|excluded|remove|not required|not needed|won't|will not)\b/i.test(before)}
-function extract(){const text=allText(), lower=text.toLowerCase(), req=[], negatives=[], risks=[];let confirmed=0,unclear=0,missing=0;
- fields.forEach(f=>{const matches=findMatches(text,f.patterns);const positive=[],negative=[];matches.forEach(m=>{const ev=evidenceFor(text,m);(isNegated(ev,m)?negative:positive).push({value:m,evidence:ev})});if(positive.length){req.push({key:f.key,label:f.label,status:"Confirmed",value:[...new Set(positive.map(x=>x.value))].join(", "),evidence:positive.map(x=>x.evidence),weight:f.weight});confirmed++}else if(negative.length){req.push({key:f.key,label:f.label,status:"Excluded / negative",value:negative.map(x=>x.value).join(", "),evidence:negative.map(x=>x.evidence),weight:f.weight});negatives.push(...negative);unclear++}else{req.push({key:f.key,label:f.label,status:"Missing",value:"To be confirmed",evidence:[],weight:f.weight});missing++}});
- const vague=[...new Set(vagueWords.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(text)))];
- vague.forEach(w=>{const ev=evidenceFor(text,w);req.push({key:"vague-"+w,label:"Subjective wording",status:"Unclear",value:`"${w}" needs measurable acceptance criteria`,evidence:[ev],weight:0});unclear++});
- // detect explicit conflicts and contradictions
- const hasAndroid= /\bandroid\b/i.test(text), androidNo=/\b(android.{0,30}(not required|not needed|excluded|no longer)|(?:no|not)\s+android)\b/i.test(text);
- const hasPay=/\b(payment|razorpay|stripe|checkout)\b/i.test(text), payNo=/\b(no online payment|payment.{0,25}(not required|not needed|excluded)|no payment gateway|without payment)\b/i.test(text);
- if(hasAndroid&&androidNo)risks.push({level:"High",title:"Android scope contradiction",detail:"Android is mentioned as a platform and also as excluded/not required. Confirm the final platform before estimating."});
- if(hasPay&&payNo)risks.push({level:"High",title:"Payment scope contradiction",detail:"Payment is mentioned as required and also excluded. Clarify whether online payment integration is in scope."});
- if(/\b(asap|today|tomorrow|1 day|2 days)\b/i.test(text)&&(/\b(admin|payment|authentication|android|ios|dashboard)\b/i.test(text)))risks.push({level:"High",title:"Potentially unrealistic timeline",detail:"The brief combines a very short/urgent timeline with non-trivial functionality. Confirm a realistic MVP and milestones."});
- if(/\b(₹|rs\.?|inr|\$|usd)\s?\d/i.test(text)&&/\b(android|ios|payment|dashboard|saas)\b/i.test(text))risks.push({level:"Medium",title:"Budget feasibility needs review",detail:"A budget is stated alongside potentially complex scope. Validate effort, integrations, testing and ongoing costs."});
- if(!/\b(backup|privacy|security|data protection|encryption|access control)\b/i.test(text))risks.push({level:"Medium",title:"Security and data handling not specified",detail:"Confirm authentication, access permissions, data retention, backups and privacy obligations where relevant."});
- if(!/\b(test|testing|acceptance|sign[- ]off|success criteria)\b/i.test(text))risks.push({level:"Medium",title:"Acceptance criteria not defined",detail:"Agree on test cases and what counts as completed before final sign-off."});
- if(!/\b(revision|change request|out of scope)\b/i.test(text))risks.push({level:"Low",title:"Change-control process missing",detail:"Define revision rounds and how new requests will be estimated and approved."});
- // explicit negative features, capture only feature/platform terms in negated sentence
- sentences(text).forEach(s=>{const m=s.match(/\b(?:no|not|never|without|exclude|excluded|don't need|do not need|not required|not needed)\b[^.!?]{0,90}/i);if(m)negatives.push({value:m[0],evidence:s})});
- const score= Math.round(fields.reduce((sum,f)=>{const r=req.find(x=>x.key===f.key);return sum+f.weight*(r?.status==="Confirmed"?1:r?.status==="Excluded / negative"?.65:0)},0));
- const questions=[];req.filter(r=>r.status==="Missing").forEach(r=>questions.push({priority:r.weight>=12?"P1":"P2",text:questionFor(r.key)}));
- vague.forEach(w=>questions.push({priority:"P2",text:`What measurable outcome or reference example defines "${w}"?`}));
- risks.filter(r=>r.level==="High").forEach(r=>questions.unshift({priority:"P1",text:r.detail}));
- if(!/\b(privacy|security|backup|encryption)\b/i.test(text))questions.push({priority:"P2",text:"What security, privacy, backup and user-access requirements apply?"});
- if(!/\b(revision|change request|out of scope)\b/i.test(text))questions.push({priority:"P2",text:"How many revision rounds are included, and how will new scope changes be approved?"});
- state.requirements=req;state.risks=risks;state.questions=questions;state.analysis={score,confirmed,unclear,missing,vague,negatives,risks};return state.analysis
+function isNegated(sentence,term){
+  const s=sentence.toLowerCase(),t=term.toLowerCase(),i=s.indexOf(t);
+  if(i<0)return false;
+  const before=s.slice(Math.max(0,i-45),i);
+  const after=s.slice(i+t.length,i+t.length+30);
+  return /\b(no|not|never|don't|do not|doesn't|does not|isn't|is not|without|exclude|excluded|remove|not required|not needed|won't|will not)\b/i.test(before) || /^\s*(?:is|are)?\s*(?:not required|not needed|excluded|no longer)\b/i.test(after);
+}
+function extract(){
+  const text=allText(),req=[],negatives=[],risks=[];
+  let confirmed=0,unclear=0,missing=0;
+  fields.forEach(f=>{
+    const matches=findMatches(text,f.patterns);
+    const positive=[],negative=[];
+    matches.forEach(m=>{
+      const ev=evidenceFor(text,m);
+      (isNegated(ev,m)?negative:positive).push({value:m,evidence:ev});
+    });
+    if(positive.length){
+      req.push({key:f.key,label:f.label,status:"Confirmed",value:[...new Set(positive.map(x=>x.value))].join(", "),evidence:[...new Set(positive.map(x=>x.evidence))],weight:f.weight});
+      confirmed++;
+    }else if(negative.length){
+      req.push({key:f.key,label:f.label,status:"Excluded / negative",value:[...new Set(negative.map(x=>x.value))].join(", "),evidence:[...new Set(negative.map(x=>x.evidence))],weight:f.weight});
+      negatives.push(...negative);
+      unclear++;
+    }else{
+      req.push({key:f.key,label:f.label,status:"Missing",value:"To be confirmed",evidence:[],weight:f.weight});
+      missing++;
+    }
+  });
+  const vague=[...new Set(vagueWords.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(text)))];
+  vague.forEach(w=>{
+    const ev=evidenceFor(text,w);
+    req.push({key:"vague-"+w,label:"Subjective wording",status:"Unclear",value:`"${w}" needs measurable acceptance criteria`,evidence:[ev],weight:0});
+    unclear++;
+  });
+  const hasAndroid=/\bandroid\b/i.test(text),androidNo=/\b(android.{0,30}(not required|not needed|excluded|no longer)|(?:no|not)\s+android)\b/i.test(text);
+  const hasPay=/\b(payment|razorpay|stripe|checkout)\b/i.test(text),payNo=/\b(no online payment|payment.{0,25}(not required|not needed|excluded)|no payment gateway|without payment)\b/i.test(text);
+  if(hasAndroid&&androidNo)risks.push({level:"High",title:"Android scope contradiction",detail:"Android is mentioned as a platform and also as excluded/not required. Confirm the final platform before estimating."});
+  if(hasPay&&payNo)risks.push({level:"High",title:"Payment scope contradiction",detail:"Payment is mentioned as required and also excluded. Clarify whether online payment integration is in scope."});
+  if(/\b(asap|today|tomorrow|1 day|2 days)\b/i.test(text)&&(/\b(admin|payment|authentication|android|ios|dashboard)\b/i.test(text)))risks.push({level:"High",title:"Potentially unrealistic timeline",detail:"The brief combines a very short/urgent timeline with non-trivial functionality. Confirm a realistic MVP and milestones."});
+  if(/\b(₹|rs\.?|inr|\$|usd)\s?\d/i.test(text)&&/\b(android|ios|payment|dashboard|saas)\b/i.test(text))risks.push({level:"Medium",title:"Budget feasibility needs review",detail:"A budget is stated alongside potentially complex scope. Validate effort, integrations, testing and ongoing costs."});
+  if(!/\b(backup|privacy|security|data protection|encryption|access control)\b/i.test(text))risks.push({level:"Medium",title:"Security and data handling not specified",detail:"Confirm authentication, access permissions, data retention, backups and privacy obligations where relevant."});
+  if(!/\b(test|testing|acceptance|sign[- ]off|success criteria)\b/i.test(text))risks.push({level:"Medium",title:"Acceptance criteria not defined",detail:"Agree on test cases and what counts as completed before final sign-off."});
+  if(!/\b(revision|change request|out of scope)\b/i.test(text))risks.push({level:"Low",title:"Change-control process missing",detail:"Define revision rounds and how new requests will be estimated and approved."});
+
+  sentences(text).forEach(s=>{
+    if(negatives.some(n=>n.evidence===s))return;
+    const m=s.match(/\b(?:no|not|never|without|exclude|excluded|don't need|do not need|not required|not needed)\b[^.!?]{0,90}/i);
+    if(m)negatives.push({value:m[0],evidence:s});
+  });
+
+  const score=Math.round(fields.reduce((sum,f)=>{
+    const r=req.find(x=>x.key===f.key);
+    return sum+f.weight*(r?.status==="Confirmed"?1:r?.status==="Excluded / negative"?.65:0);
+  },0));
+
+  const questions=[];
+  req.filter(r=>r.status==="Missing").forEach(r=>questions.push({priority:r.weight>=12?"P1":"P2",text:questionFor(r.key)}));
+  vague.forEach(w=>questions.push({priority:"P2",text:`What measurable outcome or reference example defines "${w}"?`}));
+  risks.filter(r=>r.level==="High").forEach(r=>questions.unshift({priority:"P1",text:r.detail}));
+  if(!/\b(privacy|security|backup|encryption)\b/i.test(text))questions.push({priority:"P2",text:"What security, privacy, backup and user-access requirements apply?"});
+  if(!/\b(revision|change request|out of scope)\b/i.test(text))questions.push({priority:"P2",text:"How many revision rounds are included, and how will new scope changes be approved?"});
+
+  state.requirements=req;state.risks=risks;state.questions=questions;state.analysis={score,confirmed,unclear,missing,vague,negatives,risks};
+  return state.analysis;
 }
 function questionFor(k){return ({platform:"Which platforms and devices must be supported in the first release?",features:"What are the must-have features for launch, and which can wait?",scope:"How many pages/screens are required, and what user roles and permissions are needed?",budget:"What is the approved budget range and does it include hosting, taxes and third-party services?",timeline:"What is the exact target launch date, and are there interim review milestones?",content:"Who supplies final copy, images, logo and other brand assets, and by when?",hosting:"Who will provide the domain, hosting and deployment accounts?",acceptance:"What exact test cases and measurable criteria must pass for client sign-off?",maintenance:"What post-launch support, maintenance period and response time are expected?"})[k]||"Can you clarify this requirement?"}
-function analyze(){const raw=$("request").value.trim();if(!raw){toast("Paste a client request first.");return}if(!state.original)state.original=raw;else if(raw!==state.original && !state.replies.length)state.original=raw;const a=extract();renderAll();$("summary").value=`${$("client").value.trim()||"The client"} has requested ${state.requirements.filter(r=>r.status==="Confirmed").map(r=>r.label.toLowerCase()+": "+r.value).join("; ")||"a project that requires further discovery"}. Items marked missing, excluded or unclear remain subject to client confirmation.`;$("scope").value=state.requirements.map(r=>`• ${r.label}: ${r.value} [${r.status}]${r.evidence.length?" — Evidence: "+r.evidence.join(" | "):""}`).join("\n");makeTasks();toast("Brief analyzed. Review each extracted item.");}
-function renderAll(){const a=state.analysis;if(!a)return;$("scoreValue").textContent=a.score+"%";$("scoreRing").style.setProperty("--p",a.score+"%");$("scoreProgress").style.width=a.score+"%";$("scoreLabel").textContent=a.score>=80?"Strong brief completeness":a.score>=55?"Partially ready — clarify key items":"Early discovery — more information needed";$("scoreDesc").textContent="Weighted completeness across 9 project brief categories."; $("countConfirmed").textContent=a.confirmed;$("countUnclear").textContent=a.unclear;$("countMissing").textContent=a.missing;$("countRisks").textContent=a.risks.length;
- $("requirements").innerHTML=state.requirements.map((r,i)=>`<div class="item"><div class="itemtop"><span class="pill ${r.status==="Confirmed"?"confirmed":r.status==="Missing"?"missing":r.status==="Unclear"?"unclear":"risk"}">${escapeHTML(r.status)}</span><b>${escapeHTML(r.label)}</b></div><p>${escapeHTML(r.value)}</p>${r.evidence.map(e=>`<div class="evidence">Evidence: ${escapeHTML(e)}</div>`).join("")}</div>`).join("");
- $("riskList").innerHTML=state.risks.length?state.risks.map(r=>`<div class="item"><span class="pill ${r.level==="High"?"missing":r.level==="Medium"?"unclear":"info"}">${r.level} risk</span><b style="margin-left:7px">${escapeHTML(r.title)}</b><p>${escapeHTML(r.detail)}</p></div>`).join(""):"<p>No rule-based risks detected. This does not mean the project is risk-free.</p>";
- $("conflictList").innerHTML=(a.negatives.length?a.negatives.map(n=>`<div class="item"><span class="pill risk">Excluded / negative wording</span><p>${escapeHTML(n.value)}</p><div class="evidence">${escapeHTML(n.evidence)}</div></div>`).join(""):"<p>No explicit negative wording detected.</p>")+(state.risks.filter(r=>r.title.toLowerCase().includes("contradiction")).map(r=>`<div class="item"><span class="pill missing">Conflict</span><b>${escapeHTML(r.title)}</b><p>${escapeHTML(r.detail)}</p></div>`).join(""));
- $("qualityGate").innerHTML=`<div class="item"><b>${a.score>=80?"Ready for detailed estimation review":a.score>=55?"Needs client clarification":"Not ready for a reliable estimate"}</b><p>${a.missing} required categories are missing, ${a.unclear} items need interpretation and ${a.risks.length} risks were flagged.</p></div><ul><li>Confirm all negative and contradictory statements.</li><li>Agree on acceptance criteria and out-of-scope items.</li><li>Validate budget and timeline with the delivery team.</li><li>Confirm privacy, security and deployment responsibilities.</li></ul>`;
- $("traceability").innerHTML=`<table class="table"><thead><tr><th>Requirement</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${state.requirements.filter(r=>r.evidence.length).map(r=>`<tr><td>${escapeHTML(r.label)}</td><td>${escapeHTML(r.status)}</td><td>${escapeHTML(r.evidence.join(" / "))}</td></tr>`).join("")}</tbody></table>`;
- $("questions").innerHTML=state.questions.length?state.questions.map(q=>`<div class="question"><b>${q.priority}</b>${escapeHTML(q.text)}</div>`).join(""):"<p>No clarification questions generated. Manually verify the brief before sign-off.</p>";
- const escaped=escapeHTML(state.original);let hi=escaped;vagueWords.forEach(w=>{const re=new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","gi");hi=hi.replace(re,'<mark>$1</mark>')});$("highlighted").innerHTML=hi;$("vagueTerms").textContent=a.vague.length?"Flagged subjective wording: "+a.vague.join(", "):"No common subjective terms found. Context may still be ambiguous.";
- renderReplies();renderTasks();if($("deadline").value)makePlan();estimateBudget();
+function analyze(){
+  const raw=$("request").value.trim();
+  if(!raw){toast("Paste a client request first.");return}
+  if(!state.original)state.original=raw;
+  else if(raw!==state.original && !state.replies.length)state.original=raw;
+  extract();renderAll();
+  $("summary").value=`${$("client").value.trim()||"The client"} has requested ${state.requirements.filter(r=>r.status==="Confirmed").map(r=>r.label.toLowerCase()+": "+r.value).join("; ")||"a project that requires further discovery"}. Items marked missing, excluded or unclear remain subject to client confirmation.`;
+  $("scope").value=state.requirements.map(r=>`• ${r.label}: ${r.value} [${r.status}]${r.evidence.length?" — Evidence: "+r.evidence.join(" | "):""}`).join("\n");
+  makeTasks();toast("Brief analyzed. Review each extracted item.");
 }
-function renderReplies(){$("replyList").innerHTML=state.replies.length?state.replies.map((r,i)=>`<div class="item"><b>Follow-up ${i+1}</b><p>${escapeHTML(r)}</p><button class="small danger no-print" onclick="removeReply(${i})">Remove</button></div>`).join(""):"No follow-up replies added."}
+function renderAll(){
+  const a=state.analysis;if(!a)return;
+  const ringColor=a.score>=80?"#15803d":a.score>=55?"#0284c7":"#d97706";
+  $("scoreValue").textContent=a.score+"%";
+  $("scoreRing").style.setProperty("--p",a.score+"%");
+  $("scoreRing").style.setProperty("--ring-color",ringColor);
+  $("scoreProgress").style.width=a.score+"%";
+  $("scoreLabel").textContent=a.score>=80?"Strong brief completeness":a.score>=55?"Partially ready — clarify key items":"Early discovery — more information needed";
+  $("scoreDesc").textContent="Weighted completeness across 9 project brief categories.";
+  $("countConfirmed").textContent=a.confirmed;$("countUnclear").textContent=a.unclear;$("countMissing").textContent=a.missing;$("countRisks").textContent=a.risks.length;
+
+  $("requirements").innerHTML=state.requirements.map(r=>`<div class="item"><div class="itemtop"><span class="pill ${r.status==="Confirmed"?"confirmed":r.status==="Missing"?"missing":r.status==="Unclear"?"unclear":"risk"}">${escapeHTML(r.status)}</span><b>${escapeHTML(r.label)}</b></div><p>${escapeHTML(r.value)}</p>${r.evidence.map(e=>`<div class="evidence">Evidence: ${escapeHTML(e)}</div>`).join("")}</div>`).join("");
+  $("riskList").innerHTML=state.risks.length?state.risks.map(r=>`<div class="item"><span class="pill ${r.level==="High"?"missing":r.level==="Medium"?"unclear":"info"}">${r.level} risk</span><b style="margin-left:7px">${escapeHTML(r.title)}</b><p>${escapeHTML(r.detail)}</p></div>`).join(""):"<p>No rule-based risks detected. This does not mean the project is risk-free.</p>";
+  $("conflictList").innerHTML=(a.negatives.length?a.negatives.map(n=>`<div class="item"><span class="pill risk">Excluded / negative wording</span><p>${escapeHTML(n.value)}</p><div class="evidence">${escapeHTML(n.evidence)}</div></div>`).join(""):"<p>No explicit negative wording detected.</p>")+(state.risks.filter(r=>r.title.toLowerCase().includes("contradiction")).map(r=>`<div class="item"><span class="pill missing">Conflict</span><b>${escapeHTML(r.title)}</b><p>${escapeHTML(r.detail)}</p></div>`).join(""));
+  $("qualityGate").innerHTML=`<div class="item"><b>${a.score>=80?"Ready for detailed estimation review":a.score>=55?"Needs client clarification":"Not ready for a reliable estimate"}</b><p>${a.missing} required categories are missing, ${a.unclear} items need interpretation and ${a.risks.length} risks were flagged.</p></div><ul><li>Confirm all negative and contradictory statements.</li><li>Agree on acceptance criteria and out-of-scope items.</li><li>Validate budget and timeline with the delivery team.</li><li>Confirm privacy, security and deployment responsibilities.</li></ul>`;
+  $("traceability").innerHTML=`<table class="table"><thead><tr><th>Requirement</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${state.requirements.filter(r=>r.evidence.length).map(r=>`<tr><td>${escapeHTML(r.label)}</td><td>${escapeHTML(r.status)}</td><td>${escapeHTML(r.evidence.join(" / "))}</td></tr>`).join("")}</tbody></table>`;
+  $("questions").innerHTML=state.questions.length?state.questions.map(q=>`<div class="question"><b>${q.priority}</b>${escapeHTML(q.text)}</div>`).join(""):"<p>No clarification questions generated. Manually verify the brief before sign-off.</p>";
+
+  const escaped=escapeHTML(allText());
+  let hi=escaped;
+  vagueWords.forEach(w=>{const re=new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","gi");hi=hi.replace(re,'<mark>$1</mark>')});
+  $("highlighted").innerHTML=hi;
+  $("vagueTerms").textContent=a.vague.length?"Flagged subjective wording: "+a.vague.join(", "):"No common subjective terms found. Context may still be ambiguous.";
+
+  renderReplies();renderTasks();
+  if($("deadline").value)makePlan();
+  estimateBudget();
+}
+function renderReplies(){$("replyList").innerHTML=state.replies.length?state.replies.map((r,i)=>`<div class="item"><div class="minihead"><b>Follow-up ${i+1}</b><button class="small danger no-print" onclick="removeReply(${i})">Remove</button></div><p>${escapeHTML(r)}</p></div>`).join(""):"No follow-up replies added."}
 function addReply(){const r=$("reply").value.trim();if(!r){toast("Paste a client reply first.");return}if(state.replies.includes(r)){toast("This exact reply is already included.");return}state.replies.push(r);$("reply").value="";if(!$("request").value.trim()){$("request").value=state.original}analyze();renderReplies();toast("New evidence added separately.");}
 function removeReply(i){state.replies.splice(i,1);analyze()}
 function makeTasks(){const t=[];state.requirements.filter(r=>r.status==="Confirmed").forEach(r=>t.push({text:`Confirm and implement ${r.label}: ${r.value}`,done:false}));["Approve final scope and exclusions","Confirm acceptance criteria and test cases","Review responsive design and accessibility","Complete QA and resolve critical defects","Obtain client sign-off","Deploy and hand over credentials/documentation"].forEach(x=>t.push({text:x,done:false}));state.tasks=t;renderTasks()}
 function renderTasks(){if(!state.tasks.length){$("checklist").innerHTML="<p class='muted'>Analyze a brief to create tasks.</p>";return}const done=state.tasks.filter(t=>t.done).length,p=Math.round(done/state.tasks.length*100);$("taskProgress").style.width=p+"%";$("taskProgressLabel").textContent=p+"% complete";$("checklist").innerHTML=state.tasks.map((t,i)=>`<div class="check ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i},this.checked)"><div class="task">${escapeHTML(t.text)}</div><button class="small no-print" onclick="editTask(${i})">Edit</button><button class="small danger no-print" onclick="deleteTask(${i})">×</button></div>`).join("")}
-function toggleTask(i,v){state.tasks[i].done=v;renderTasks()}function editTask(i){const v=prompt("Edit task",state.tasks[i].text);if(v!==null&&v.trim()){state.tasks[i].text=v.trim();renderTasks()}}function deleteTask(i){state.tasks.splice(i,1);renderTasks()}function addTask(){const v=$("newTask").value.trim();if(!v)return;state.tasks.push({text:v,done:false});$("newTask").value="";renderTasks()}
+function toggleTask(i,v){state.tasks[i].done=v;renderTasks()}
+function editTask(i){const v=prompt("Edit task",state.tasks[i].text);if(v!==null&&v.trim()){state.tasks[i].text=v.trim();renderTasks()}}
+function deleteTask(i){state.tasks.splice(i,1);renderTasks()}
+function addTask(){const v=$("newTask").value.trim();if(!v)return;state.tasks.push({text:v,done:false});$("newTask").value="";renderTasks()}
 function makePlan(){if(!state.analysis){toast("Analyze a brief first.");return}const phases=[["Discovery & scope",.15],["UX / design",.15],["Development",.4],["Testing & fixes",.2],["Deployment & handover",.1]];const start=$("startDate").value?new Date($("startDate").value+"T12:00:00"):new Date();let end=$("deadline").value?new Date($("deadline").value+"T12:00:00"):new Date(start.getTime()+35*86400000);let days=Math.max(5,Math.ceil((end-start)/86400000));let offset=0;$("timeline").innerHTML=`<p class="sub">Suggested allocation across ${days} calendar days. Adjust after team capacity and dependencies are confirmed.</p><div class="timeline">${phases.map(([name,p])=>{const d=Math.max(1,Math.round(days*p)),s=new Date(start.getTime()+offset*86400000),e=new Date(start.getTime()+(offset+d)*86400000);offset+=d;return `<div class="phase"><b>${name}</b><div><div class="bar"><i style="width:${p*100}%"></i></div><span class="sub">${s.toLocaleDateString()} – ${e.toLocaleDateString()}</span></div><span class="sub">${d} days</span></div>`}).join("")}</div>`}
-function estimateBudget(){if(!state.analysis){$("budgetResult").textContent="Analyze a brief to estimate effort.";return}const complexity=state.requirements.find(r=>r.key==="features")?.value||"",featureCount=complexity?complexity.split(",").length:1;const platformCount=(state.requirements.find(r=>r.key==="platform")?.value||"").split(",").filter(Boolean).length||1;const days= Math.max(5,Math.round(4+featureCount*2.5+platformCount*4+(state.requirements.find(r=>r.key==="scope")?.status==="Missing"?4:0)+(state.risks.length*1.5)));const rate=Math.max(0,Number($("rate").value)||0),buffer=Math.max(0,Math.min(100,Number($("buffer").value)||0));const total=days*rate*(1+buffer/100);const currency=$("currency").value.split(" ")[0];$("budgetResult").innerHTML=`<b>Indicative effort:</b> ${days} person-days<br><b>Rate:</b> ${currency} ${rate.toLocaleString()} / day<br><b>Contingency:</b> ${buffer}%<br><b>Indicative total:</b> ${currency} ${Math.round(total).toLocaleString()}<br><span class="sub">Heuristic estimate only. It does not account for detailed design, vendor fees, taxes, hosting, unknown integrations or team productivity. Obtain a human estimate before quoting.</span>`}
-function compareScope(){const newer=$("newScope").value.trim();if(!newer){toast("Paste the updated scope first.");return}const oldTerms=new Set((allText().toLowerCase().match(/[a-z0-9+#.-]{3,}/g)||[])),newTerms=new Set((newer.toLowerCase().match(/[a-z0-9+#.-]{3,}/g)||[]));const added=[...newTerms].filter(x=>!oldTerms.has(x)),removed=[...oldTerms].filter(x=>!newTerms.has(x));$("scopeDiff").innerHTML=`<div class="two"><div class="item"><span class="pill confirmed">Added terms (${added.length})</span><p>${escapeHTML(added.slice(0,80).join(", ")||"None detected")}</p></div><div class="item"><span class="pill missing">Removed terms (${removed.length})</span><p>${escapeHTML(removed.slice(0,80).join(", ")||"None detected")}</p></div></div><p class="sub">This is a keyword-level comparison, not semantic change detection. Review the full text and confirm actual scope changes with the client.</p>`}
-function copyText(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast("Copied to clipboard")).catch(()=>fallbackCopy(t));else fallbackCopy(t)}function fallbackCopy(t){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copied to clipboard")}catch(e){toast("Copy not available in this browser")}x.remove()}
+function estimateBudget(){if(!state.analysis){$("budgetResult").textContent="Analyze a brief to estimate effort.";return}const complexity=state.requirements.find(r=>r.key==="features")?.value||"",featureCount=complexity?complexity.split(",").length:1;const platformCount=(state.requirements.find(r=>r.key==="platform")?.value||"").split(",").filter(Boolean).length||1;const days=Math.max(5,Math.round(4+featureCount*2.5+platformCount*4+(state.requirements.find(r=>r.key==="scope")?.status==="Missing"?4:0)+(state.risks.length*1.5)));const rate=Math.max(0,Number($("rate").value)||0),buffer=Math.max(0,Math.min(100,Number($("buffer").value)||0));const total=days*rate*(1+buffer/100);const currency=$("currency").value.split(" ")[0];$("budgetResult").innerHTML=`<b>Indicative effort:</b> ${days} person-days<br><b>Rate:</b> ${currency} ${rate.toLocaleString()} / day<br><b>Contingency:</b> ${buffer}%<br><b>Indicative total:</b> ${currency} ${Math.round(total).toLocaleString()}<br><span class="sub">Heuristic estimate only. Obtain a human estimate before quoting.</span>`}
+function compareScope(){const newer=$("newScope").value.trim();if(!newer){toast("Paste the updated scope first.");return}const oldTerms=new Set((allText().toLowerCase().match(/[a-z0-9+#.-]{3,}/g)||[])),newTerms=new Set((newer.toLowerCase().match(/[a-z0-9+#.-]{3,}/g)||[]));const added=[...newTerms].filter(x=>!oldTerms.has(x)),removed=[...oldTerms].filter(x=>!newTerms.has(x));$("scopeDiff").innerHTML=`<div class="two"><div class="item"><span class="pill confirmed">Added terms (${added.length})</span><p>${escapeHTML(added.slice(0,80).join(", ")||"None detected")}</p></div><div class="item"><span class="pill missing">Removed terms (${removed.length})</span><p>${escapeHTML(removed.slice(0,80).join(", ")||"None detected")}</p></div></div><p class="sub">Keyword-level comparison; review full text and confirm actual scope changes with the client.</p>`}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast("Copied to clipboard")).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copied to clipboard")}catch(e){toast("Copy not available in this browser")}x.remove()}
 function copyBrief(){copyText("PROJECT BRIEF\n\n"+$("summary").value+"\n\nSCOPE & OPEN DECISIONS\n"+$("scope").value)}
 function copyQuestions(){copyText(state.questions.map(q=>`[${q.priority}] ${q.text}`).join("\n\n"))}
 function reportText(){return `# BriefReady Project Report\n\n## Project\n${$("client").value||"Unnamed project"}\n\n## Original request\n${state.original}\n\n## Follow-up replies\n${state.replies.map((r,i)=>`${i+1}. ${r}`).join("\n")}\n\n## Readiness score\n${state.analysis?state.analysis.score+"%":"Not analyzed"}\n\n## Summary\n${$("summary").value}\n\n## Scope\n${$("scope").value}\n\n## Requirements\n${state.requirements.map(r=>`- ${r.label}: ${r.value} (${r.status}) Evidence: ${r.evidence.join(" | ")}`).join("\n")}\n\n## Risks\n${state.risks.map(r=>`- ${r.level}: ${r.title} — ${r.detail}`).join("\n")}\n\n## Client questions\n${state.questions.map(q=>`- [${q.priority}] ${q.text}`).join("\n")}\n\n## Checklist\n${state.tasks.map(t=>`- [${t.done?"x":" "}] ${t.text}`).join("\n")}\n`}
